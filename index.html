@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="An interactive visual history of United States nuclear command, control, and communications."
+    />
+    <meta name="theme-color" content="#101226" />
+    <title>Evolution of U.S. NC3</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="slideshow" aria-label="Evolution of U.S. nuclear command, control, and communications">
+      <h1 class="sr-only">Evolution of U.S. Nuclear Command, Control and Communications</h1>
+
+      <div class="stage" aria-live="polite" aria-atomic="true">
+        <img class="slide-image" id="slide-image" alt="" draggable="false" />
+      </div>
+
+      <div class="ui-chrome top-chrome">
+        <div class="era-lockup">
+          <span class="era-heading" id="era-heading"></span>
+          <span class="chapter-heading" id="chapter-heading"></span>
+        </div>
+        <div class="slide-counter" id="slide-counter" aria-label="Current slide"></div>
+      </div>
+
+      <div class="ui-chrome bottom-chrome">
+        <nav class="control-dock" aria-label="Slideshow controls">
+          <div class="transport-controls">
+            <button class="icon-button" id="previous-button" type="button" aria-label="Previous slide">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m14.5 5-7 7 7 7" />
+              </svg>
+            </button>
+
+            <button class="icon-button play-button" id="play-button" type="button" aria-label="Play slideshow">
+              <svg class="play-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m8 5 11 7-11 7Z" />
+              </svg>
+              <svg class="pause-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M8 5v14M16 5v14" />
+              </svg>
+            </button>
+
+            <button class="icon-button" id="next-button" type="button" aria-label="Next slide">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m9.5 5 7 7-7 7" />
+              </svg>
+            </button>
+          </div>
+
+          <div class="timeline" id="timeline" aria-label="Choose a slide"></div>
+        </nav>
+
+        <aside class="source-panel" id="source-panel" aria-label="Source information" hidden>
+          <div class="source-content" id="source-content"></div>
+          <button
+            class="source-toggle"
+            id="source-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-label="Expand source details"
+          >
+            <span id="source-toggle-label">More</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m6 9 6 6 6-6" />
+            </svg>
+          </button>
+        </aside>
+      </div>
+
+      <div class="sr-only" id="keyboard-help">
+        Use the left and right arrow keys to change slides. Press space to play or pause.
+      </div>
+    </main>
+
+    <script src="./script.js"></script>
+  </body>
+</html>

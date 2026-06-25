@@ -1,0 +1,6 @@
+.DS_Store
+dist/
+
+# Keep the original source images local; publish the normalized slideshow copies.
+*.png
+!assets/slides/*.png
