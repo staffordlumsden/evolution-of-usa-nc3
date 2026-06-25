@@ -107,7 +107,6 @@ const slides = [
 
 const AUTOPLAY_DELAY = 7000;
 
-const slideshow = document.querySelector(".slideshow");
 const image = document.querySelector("#slide-image");
 const eraHeading = document.querySelector("#era-heading");
 const chapterHeading = document.querySelector("#chapter-heading");
@@ -125,7 +124,6 @@ let currentIndex = 0;
 let isPlaying = false;
 let autoplayTimer = null;
 let transitionTimer = null;
-let hideUiTimer = null;
 let touchStartX = null;
 let sourceExpanded = false;
 
@@ -235,26 +233,10 @@ function setPlaying(playing) {
 
   if (playing) {
     restartAutoplay();
-    scheduleUiHide();
   } else {
     window.clearInterval(autoplayTimer);
     autoplayTimer = null;
-    window.clearTimeout(hideUiTimer);
-    slideshow.classList.remove("ui-is-hidden");
   }
-}
-
-function scheduleUiHide() {
-  window.clearTimeout(hideUiTimer);
-  slideshow.classList.remove("ui-is-hidden");
-
-  if (!isPlaying || sourceExpanded) {
-    return;
-  }
-
-  hideUiTimer = window.setTimeout(() => {
-    slideshow.classList.add("ui-is-hidden");
-  }, 2600);
 }
 
 function buildTimeline() {
@@ -274,7 +256,6 @@ playButton.addEventListener("click", () => setPlaying(!isPlaying));
 
 sourceToggle.addEventListener("click", () => {
   setSourceExpanded(!sourceExpanded);
-  scheduleUiHide();
 });
 
 window.addEventListener("keydown", (event) => {
@@ -297,12 +278,7 @@ window.addEventListener("keydown", (event) => {
     event.preventDefault();
     showSlide(slides.length - 1);
   }
-
-  scheduleUiHide();
 });
-
-window.addEventListener("pointermove", scheduleUiHide, { passive: true });
-window.addEventListener("pointerdown", scheduleUiHide, { passive: true });
 
 window.addEventListener(
   "touchstart",
